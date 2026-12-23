@@ -1,0 +1,70 @@
+/* MMM-BWM-Slides: Fliqlo-style flip clock (charcoal cards, split line, big pale-grey condensed numerals).
+   Card size is set with the variables below; the font size follows the card height. */
+.MMM-BWM-Slides {
+  --fq-w: 560px;
+  --fq-h: 450px;
+  --fq-gap: 26px;
+  --fq-radius: 30px;
+  --fq-card: #222222;
+  --fq-ink: #e2e2e2;
+  --fq-ink-low: #d0d0d0;
+}
+.MMM-BWM-Slides .fq-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+.MMM-BWM-Slides .fq-row { display: flex; gap: var(--fq-gap); perspective: 1800px; }
+.MMM-BWM-Slides .fq-card { position: relative; width: var(--fq-w); height: var(--fq-h); border-radius: var(--fq-radius); background: var(--fq-card); }
+
+.MMM-BWM-Slides .fq-half, .MMM-BWM-Slides .fq-flap {
+  position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--fq-card);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.MMM-BWM-Slides .fq-top, .MMM-BWM-Slides .fq-flap-top { top: 0; border-radius: var(--fq-radius) var(--fq-radius) 0 0; transform-origin: 50% 100%; }
+.MMM-BWM-Slides .fq-bot, .MMM-BWM-Slides .fq-flap-bot { top: 50%; border-radius: 0 0 var(--fq-radius) var(--fq-radius); transform-origin: 50% 0; }
+.MMM-BWM-Slides .fq-half span, .MMM-BWM-Slides .fq-flap span {
+  position: absolute; left: 0; right: 0; height: 200%; text-align: center;
+  font-family: "Roboto Condensed", sans-serif; font-weight: 700; font-size: calc(var(--fq-h) * 0.98); line-height: var(--fq-h);
+  color: var(--fq-ink); letter-spacing: -0.02em; white-space: nowrap;
+}
+.MMM-BWM-Slides .fq-top span, .MMM-BWM-Slides .fq-flap-top span { top: 0; }
+.MMM-BWM-Slides .fq-bot span, .MMM-BWM-Slides .fq-flap-bot span { top: -100%; color: var(--fq-ink-low); }
+/* optical centring of the numerals inside the card */
+.MMM-BWM-Slides .fq-half span, .MMM-BWM-Slides .fq-flap span { margin-top: calc(var(--fq-h) * 0.012); }
+
+/* hinge line across the middle */
+.MMM-BWM-Slides .fq-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: #000; z-index: 5; }
+
+/* the flap that falls: old number folds down over the lower half, the new one lands underneath it */
+.MMM-BWM-Slides .fq-flap { z-index: 3; visibility: hidden; }
+.MMM-BWM-Slides .fq-card.fq-flip .fq-flap-top { visibility: visible; animation: fq-fall 0.38s ease-in forwards; }
+.MMM-BWM-Slides .fq-card.fq-flip .fq-flap-bot { visibility: visible; transform: rotateX(90deg); animation: fq-land 0.38s ease-out 0.38s forwards; }
+@keyframes fq-fall { from { transform: rotateX(0deg); } to { transform: rotateX(-90deg); } }
+@keyframes fq-land { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+
+.MMM-BWM-Slides .fq-ampm { position: absolute; left: 36px; bottom: 28px; z-index: 6; font-size: 34px; font-weight: 700; letter-spacing: 0.04em; color: #cfcfcf; }
+.MMM-BWM-Slides .fq-date { font-size: 26px; letter-spacing: 0.34em; text-transform: uppercase; color: #9c9c9c; }
+
+/* hairline minute sweep + footer (date left, small seconds card right), both exactly as wide as the two big cards */
+.MMM-BWM-Slides .fq-track { width: calc(var(--fq-w) * 2 + var(--fq-gap)); height: 3px; margin-top: 30px; background: #333; border-radius: 2px; overflow: hidden; }
+.MMM-BWM-Slides .fq-track i { display: block; width: 100%; height: 100%; background: #d9d9d9; transform-origin: 0 50%; transform: scaleX(0); }
+.MMM-BWM-Slides .fq-foot { width: calc(var(--fq-w) * 2 + var(--fq-gap)); display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+.MMM-BWM-Slides .fq-sec { --fq-w: 118px; --fq-h: 90px; --fq-radius: 16px; perspective: 500px; }
+.MMM-BWM-Slides .fq-sec .fq-card::after { height: 3px; margin-top: -1.5px; }
+.MMM-BWM-Slides .fq-sec .fq-half span, .MMM-BWM-Slides .fq-sec .fq-flap span { font-size: calc(var(--fq-h) * 0.82); }
+
+/* slide position dots */
+.fq-dots { position: fixed; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 12px; z-index: 50; pointer-events: none; }
+.fq-dots i { width: 8px; height: 8px; border-radius: 50%; background: #484848; transition: background 0.8s ease, transform 0.8s ease; }
+.fq-dots i.on { background: #ececec; transform: scale(1.25); }
+
+/* the small seconds card flips twice as fast as the big ones */
+.MMM-BWM-Slides .fq-s.fq-flip .fq-flap-top { animation-duration: 0.22s; }
+.MMM-BWM-Slides .fq-s.fq-flip .fq-flap-bot { animation-duration: 0.22s; animation-delay: 0.22s; }
+
+/* ---- AMOLED look (body.bwm-amoled): black card faces and an outline instead of a grey fill ---- */
+body.bwm-amoled .MMM-BWM-Slides { --fq-card: #000; }
+body.bwm-amoled .MMM-BWM-Slides .fq-card::before { content: ""; position: absolute; inset: 0; border: 3px solid #4a4a4a; border-radius: var(--fq-radius); z-index: 7; pointer-events: none; }
+body.bwm-amoled .MMM-BWM-Slides .fq-card::after { background: #4a4a4a; height: 3px; margin-top: -1.5px; }
+body.bwm-amoled .MMM-BWM-Slides .fq-sec .fq-card::before { border-width: 2px; }
+body.bwm-amoled .MMM-BWM-Slides .fq-track { background: #3a3a3a; }
+
+/* ---- matte grain (body.bwm-matte): a static noise tile that only darkens (multiply), so pure black stays black ---- */
+body.bwm-matte::after { content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none; background: url("matte.png") repeat; mix-blend-mode: multiply; }

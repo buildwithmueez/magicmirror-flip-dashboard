@@ -1,0 +1,353 @@
+/* MMM-BWM: glass panels with a gradient, glowing, gently animated look. */
+.MMM-BWM .module-header {
+  text-align: left; font-size: 13px; letter-spacing: 0.2em; color: #9bd9bd; border-bottom: none;
+  margin: 0 0 8px 4px; padding: 0; display: flex; align-items: center; gap: 8px;
+}
+.MMM-BWM .module-header::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: linear-gradient(135deg, #4cd18a, #22d3ee); box-shadow: 0 0 10px rgba(76, 209, 138, 0.8);
+  animation: bwm-live 3.2s ease-in-out infinite;
+}
+
+.MMM-BWM .bwm {
+  box-sizing: content-box; width: 340px; text-align: left; font-size: 15px; line-height: 1.35;
+  padding: 14px 16px; background: rgba(8, 12, 20, 0.58); border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.MMM-BWM .bwm.bwm-tasks { width: 440px; }
+
+.MMM-BWM .bwm-sub { font-size: 13px; margin: 2px 0 8px; }
+.MMM-BWM .bwm-note { font-size: 13px; margin: 4px 0 6px; }
+.MMM-BWM .bwm-note.bad, .MMM-BWM .bwm-sub.bad { color: #ff7a74; }
+
+.MMM-BWM .bwm-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.MMM-BWM .bwm-label { width: 42px; color: #b4c0cf; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.MMM-BWM .bwm-value { width: 110px; text-align: right; color: #eef2f8; font-size: 13px; white-space: nowrap; }
+.MMM-BWM .bwm-bar { flex: 1; height: 7px; background: rgba(255, 255, 255, 0.07); border-radius: 4px; overflow: hidden; }
+.MMM-BWM .bwm-row .bwm-bar { min-width: 90px; }
+.MMM-BWM .bwm-bar span { display: block; height: 100%; border-radius: 4px; transition: width 1.2s ease; }
+.MMM-BWM .bwm-bar span.ok { background: linear-gradient(90deg, #4cd18a, #22d3ee); box-shadow: 0 0 10px rgba(76, 209, 138, 0.5); }
+.MMM-BWM .bwm-bar span.warn { background: linear-gradient(90deg, #f2c14e, #fb923c); box-shadow: 0 0 10px rgba(242, 193, 78, 0.5); }
+.MMM-BWM .bwm-bar span.bad { background: linear-gradient(90deg, #f0605a, #f43f5e); box-shadow: 0 0 10px rgba(240, 96, 90, 0.55); }
+
+.MMM-BWM .bwm-net { font-size: 13px; margin: 6px 0; color: #7dd3fc; }
+.MMM-BWM .bwm-chips { margin: 8px 0 4px; display: flex; flex-wrap: wrap; gap: 5px 12px; }
+.MMM-BWM .bwm-chip { font-size: 13px; color: #dde4ed; white-space: nowrap; }
+.MMM-BWM .bwm-chip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: middle; margin-right: 2px; }
+.MMM-BWM .bwm-chip i.ok { background: #4cd18a; box-shadow: 0 0 8px rgba(76, 209, 138, 0.9); animation: bwm-live 3.2s ease-in-out infinite; }
+.MMM-BWM .bwm-chip i.bad { background: #f0605a; box-shadow: 0 0 8px rgba(240, 96, 90, 0.9); }
+
+.MMM-BWM .bwm-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 8px; }
+.MMM-BWM .bwm-tile {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 12px; padding: 7px 4px; text-align: center;
+}
+.MMM-BWM .bwm-tile.hot { border-color: rgba(242, 193, 78, 0.65); animation: bwm-hot 3.6s ease-in-out infinite; }
+.MMM-BWM .bwm-tile-n { font-size: 24px; font-weight: 700; color: #fff; }
+.MMM-BWM .bwm-tile-l { font-size: 11px; line-height: 1.15; }
+.MMM-BWM .bwm-funnel { font-size: 12px; margin: 4px 0; color: #c0cbd8; }
+
+.MMM-BWM .bwm-task { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+.MMM-BWM .bwm-due {
+  min-width: 88px; text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: #c0cbd8;
+}
+.MMM-BWM .bwm-due.bad { color: #ffb4b0; background: rgba(240, 96, 90, 0.18); box-shadow: 0 0 12px rgba(240, 96, 90, 0.25); }
+.MMM-BWM .bwm-due.warn { color: #fde68a; background: rgba(242, 193, 78, 0.16); }
+.MMM-BWM .bwm-ttl { flex: 1; color: #f1f5f9; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@keyframes bwm-live { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.8); } }
+@keyframes bwm-hot { 0%, 100% { box-shadow: 0 0 0 rgba(242, 193, 78, 0); } 50% { box-shadow: 0 0 16px rgba(242, 193, 78, 0.38); } }
+
+/* ---- CRM panel: bigger type so it reads from across the room ---- */
+.MMM-BWM .bwm.bwm-tasks { width: 330px; }
+.bwm-big .module-header { font-size: 13px; }
+.MMM-BWM .bwm.bwm-crm { width: 388px; font-size: 18px; padding: 16px 18px; }
+.MMM-BWM .bwm-crm .bwm-sub { font-size: 18px; margin: 2px 0 12px; color: #d3dbe6; }
+.MMM-BWM .bwm-crm .bwm-tiles { gap: 10px; margin: 6px 0 12px; }
+.MMM-BWM .bwm-crm .bwm-tile { padding: 10px 4px; border-radius: 14px; }
+.MMM-BWM .bwm-crm .bwm-tile-n { font-size: 38px; line-height: 1.1; }
+.MMM-BWM .bwm-crm .bwm-tile-l { font-size: 14px; line-height: 1.2; color: #d3dbe6; }
+.MMM-BWM .bwm-funnel { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.MMM-BWM .bwm-crm .bwm-funnel { font-size: 17px; color: #dde4ed; margin: 6px 0; }
+.MMM-BWM .bwm-fn b { color: #fff; font-weight: 700; }
+
+.MMM-BWM .bwm-crm .bwm-sub.bad { color: #ff7a74; }
+
+/* ---- Solar panel ---- */
+.MMM-BWM .bwm-solar .bwm-label { width: 50px; }
+.MMM-BWM .bwm-solar .bwm-value { width: 100px; }
+.MMM-BWM .bwm-bigpct { margin: 2px 0 8px; font-size: 14px; }
+.MMM-BWM .bwm-bignum { font-size: 38px; font-weight: 700; color: #fff; line-height: 1; }
+
+/* ---- Right-hand column: CRM, Server and Solar share one width ---- */
+.MMM-BWM .bwm.bwm-server, .MMM-BWM .bwm.bwm-solar { width: 388px; padding: 12px 18px; }
+.MMM-BWM .bwm-subrow { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin: 0 0 6px; }
+.MMM-BWM .bwm-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.MMM-BWM .bwm-mini { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.MMM-BWM .bwm-mini .bwm-label { width: 34px; }
+.MMM-BWM .bwm-mini .bwm-bar { flex: 1; min-width: 40px; }
+.MMM-BWM .bwm-mini .bwm-value { width: 42px; font-size: 13px; }
+.MMM-BWM .bwm-server .bwm-chips { margin: 8px 0 0; gap: 4px 14px; }
+.MMM-BWM .bwm-solar .bwm-bigpct { margin: 0 0 6px; }
+.MMM-BWM .bwm-solar .bwm-row { margin: 4px 0; }
+.MMM-BWM .bwm-today { display: flex; align-items: baseline; gap: 16px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
+.MMM-BWM .bwm-stat { color: #c0cbd8; }
+.MMM-BWM .bwm-stat b { color: #fff; font-size: 17px; font-weight: 700; }
+
+/* tighter gaps so the three right-hand panels fit above the bottom margin */
+.module.MMM-BWM { margin-bottom: 10px; }
+
+/* =====================================================================================================
+   LAYOUT v2 (2026-11-10): three equal hero cards (CRM | Server | Solar) under a slim top bar,
+   then a wide Tasks card and the forecast strip along the bottom. Modules are pinned with position: fixed
+   through the bwm-pin-* classes set in config.js (designed for a 1366x768 screen).
+   (!important is needed because MagicMirror puts an inline position:static on every module.)
+   ===================================================================================================== */
+.bwm-pin-clock    { position: fixed !important; left: 40px;  top: 26px; }
+.bwm-pin-weather  { position: fixed !important; right: 40px; top: 24px; text-align: right; }
+.bwm-pin-crm      { position: fixed !important; left: 40px;  top: 156px; width: 412px; }
+.bwm-pin-server   { position: fixed !important; left: 477px; top: 156px; width: 412px; }
+.bwm-pin-solar    { position: fixed !important; left: 914px; top: 156px; width: 412px; }
+.bwm-pin-tasks    { position: fixed !important; left: 40px;  top: 534px; width: 640px; }
+.bwm-pin-forecast { position: fixed !important; left: 700px; top: 534px; width: 626px; }
+
+/* cards fill their slot, hero cards share one height */
+.MMM-BWM .bwm.bwm-crm, .MMM-BWM .bwm.bwm-server, .MMM-BWM .bwm.bwm-solar, .MMM-BWM .bwm.bwm-tasks {
+  width: auto; box-sizing: border-box; padding: 16px 20px; }
+.MMM-BWM .bwm.bwm-crm, .MMM-BWM .bwm.bwm-server, .MMM-BWM .bwm.bwm-solar { height: 332px; }
+.MMM-BWM .bwm.bwm-tasks { height: 178px; }
+
+/* CRM: 2 x 2 tiles */
+.MMM-BWM .bwm-crm .bwm-tiles { grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
+.MMM-BWM .bwm-crm .bwm-tile { padding: 10px 6px; }
+.MMM-BWM .bwm-crm .bwm-tile-n { font-size: 44px; line-height: 1.05; }
+.MMM-BWM .bwm-crm .bwm-tile-l { font-size: 15px; }
+.MMM-BWM .bwm-crm .bwm-funnel { font-size: 17px; }
+
+/* Server: one bar per line, roomier */
+.MMM-BWM .bwm-server .bwm-subrow { font-size: 14px; margin: 0 0 10px; }
+.MMM-BWM .bwm-server .bwm-grid2 { grid-template-columns: 1fr; }
+.MMM-BWM .bwm-server .bwm-mini { margin: 9px 0; gap: 12px; }
+.MMM-BWM .bwm-server .bwm-mini .bwm-label { width: 52px; font-size: 13px; }
+.MMM-BWM .bwm-server .bwm-mini .bwm-value { width: 64px; font-size: 17px; font-weight: 700; }
+.MMM-BWM .bwm-server .bwm-mini .bwm-bar { height: 9px; }
+.MMM-BWM .bwm-server .bwm-chips { margin-top: 16px; gap: 8px 16px; }
+.MMM-BWM .bwm-server .bwm-chip { font-size: 15px; }
+
+/* Solar: gauge ring + stats, today's totals underneath */
+.MMM-BWM .bwm-solar-main { display: flex; align-items: center; gap: 18px; margin-top: 2px; }
+.MMM-BWM .bwm-ring-wrap { position: relative; width: 150px; height: 150px; flex: none; }
+.MMM-BWM .bwm-ring { width: 150px; height: 150px; display: block; }
+.MMM-BWM .bwm-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.MMM-BWM .bwm-ring-num { font-size: 38px; font-weight: 700; color: #fff; line-height: 1; }
+.MMM-BWM .bwm-ring-sub { font-size: 12px; margin-top: 4px; }
+.MMM-BWM .bwm-solar-side { flex: 1; min-width: 0; }
+.MMM-BWM .bwm-solar-grid { font-size: 16px; color: #eef2f8; }
+.MMM-BWM .bwm-solar-mode { font-size: 13px; margin: 2px 0 12px; }
+.MMM-BWM .bwm-sstat { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0; }
+.MMM-BWM .bwm-sstat-l { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.MMM-BWM .bwm-sstat-v { font-size: 26px; font-weight: 700; color: #fff; }
+.MMM-BWM .bwm-sstat-v small { font-size: 14px; font-weight: 400; color: #c0cbd8; }
+.MMM-BWM .bwm-today2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.MMM-BWM .bwm-ttile { background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 9px 6px; text-align: center; }
+.MMM-BWM .bwm-ttile-n { font-size: 30px; font-weight: 700; color: #fff; line-height: 1.1; }
+.MMM-BWM .bwm-ttile-n small { font-size: 14px; font-weight: 400; color: #c0cbd8; }
+.MMM-BWM .bwm-ttile-l { font-size: 13px; }
+
+/* Tasks: wide rows */
+.MMM-BWM .bwm-tasks .bwm-task { margin: 5px 0; }
+.MMM-BWM .bwm-tasks .bwm-ttl { font-size: 18px; }
+.MMM-BWM .bwm-tasks .bwm-due { font-size: 12px; min-width: 100px; }
+
+/* Forecast strip: five columns in a card (this MagicMirror version builds the forecast from div rows, not a table) */
+.bwm-forecast-card .module-header, .bwm-pin-weather .module-header { font-size: 13px; letter-spacing: 0.2em; color: #9bd9bd; border-bottom: none; text-align: left; margin: 0 0 8px 4px; padding: 0; }
+.bwm-pin-weather .module-header { text-align: right; margin: 0 4px 2px 0; }
+.bwm-forecast-card .module-content { box-sizing: border-box; height: 178px; padding: 20px 22px; background: rgba(8,12,20,0.58); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; box-shadow: 0 10px 34px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.05); }
+.bwm-forecast-card .weather-forecast { display: flex !important; justify-content: space-between; width: 100%; }
+.bwm-forecast-card .weather-forecast-row { display: flex !important; flex-direction: column; align-items: center; gap: 8px; flex: 1; opacity: 1 !important; }
+.bwm-forecast-card .weather-forecast-row > div { text-align: center; padding: 0; width: auto; }
+.bwm-forecast-card .day { order: 1; font-size: 19px; color: #eef2f8; }
+.bwm-forecast-card .weather-icon { order: 2; font-size: 36px; padding: 2px 0; }
+.bwm-forecast-card .max-temp { order: 3; font-size: 24px; font-weight: 700; }
+.bwm-forecast-card .min-temp { order: 4; font-size: 18px; }
+
+/* top-right weather: keep it short so it clears the cards below */
+.bwm-pin-weather .feelslike { display: none; }
+
+/* MagicMirror adds a top margin to modules in the bottom regions; the pinned cards need none */
+.bwm-pin-tasks, .bwm-pin-forecast { margin-top: 0 !important; }
+
+/* =====================================================================================================
+   TOP BAR: clock (left) and current weather (right), restyled to match the cards
+   ===================================================================================================== */
+.bwm-pin-clock { top: 22px !important; }
+.bwm-pin-clock .module-content > div, .bwm-pin-clock .digital { display: flex; flex-direction: column; }
+.bwm-pin-clock .date { order: 1; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: #9bd9bd; margin: 0 0 4px 3px; }
+.bwm-pin-clock .time { order: 2; font-size: 78px; font-weight: 300; line-height: 1; color: #fff; letter-spacing: -0.01em; background: none; -webkit-text-fill-color: #fff; }
+/* only the AM/PM: in this MagicMirror version it is the one span without a class next to the hour and minute spans */
+.bwm-pin-clock .time > span:not([class]) { font-size: 28px; font-weight: 400; color: #c0cbd8; -webkit-text-fill-color: #c0cbd8; margin-left: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.bwm-pin-weather { text-align: left !important; top: 20px !important; }
+.bwm-pin-weather .module-header { text-align: left; margin: 0 0 7px 4px; }
+.bwm-pin-weather .module-content { box-sizing: border-box; min-width: 300px; padding: 12px 20px 14px; background: rgba(8, 12, 20, 0.58); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+.bwm-pin-weather .module-content > div { display: flex; flex-direction: column; align-items: flex-start; }
+.bwm-pin-weather .type-temp { order: 1; display: flex; align-items: center; gap: 14px; font-size: 56px; line-height: 1.05; }
+.bwm-pin-weather .type-temp .weathericon { font-size: 44px; color: #9bd9bd; }
+.bwm-pin-weather .type-temp .bright { color: #fff; font-weight: 300; }
+.bwm-pin-weather .normal.medium:not(.feelslike) { order: 2; font-size: 15px; color: #c0cbd8; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+.bwm-pin-weather .normal.medium:not(.feelslike) .wi { font-size: 16px; }
+.bwm-pin-weather .normal.medium:not(.feelslike) span + span { margin-left: 4px; }
+
+
+/* One font everywhere: Roboto Condensed (the weather icon font is left alone) */
+.module, .module *:not(.wi):not(.weathericon) { font-family: "Roboto Condensed", sans-serif; }
+.module .dimmed { color: #b4c0cf; }
+
+/* every card title the same size, whatever module it belongs to */
+.module .module-header, .module header { font-size: 13px !important; letter-spacing: 0.2em; }
+
+/* Internet speed box between the clock and the weather */
+.bwm-pin-net { position: fixed !important; left: 518px; top: 20px !important; width: 330px; text-align: left; }
+.bwm-pin-net .module-header { justify-content: flex-start; margin: 0 0 7px 4px; font-size: 13px; letter-spacing: 0.2em; color: #9bd9bd; border-bottom: none; text-align: left; }
+.bwm-pin-net .bwm { box-sizing: border-box; width: 330px; height: 110px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.MMM-BWM .bwm-net-main { display: flex; justify-content: flex-start; gap: 26px; align-items: baseline; }
+.MMM-BWM .bwm-net-v { white-space: nowrap; }
+.MMM-BWM .bwm-net-arrow { color: #9bd9bd; font-size: 22px; margin-right: 6px; }
+.MMM-BWM .bwm-net-n { font-size: 40px; font-weight: 300; color: #fff; line-height: 1; }
+.MMM-BWM .bwm-net-v small { font-size: 15px; color: #c0cbd8; }
+.MMM-BWM .bwm-net-sub { text-align: left; font-size: 14px; margin-top: 6px; color: #c0cbd8; }
+.MMM-BWM .bwm-net-sub.bad { color: #ff7a74; }
+
+
+/* ---- one type scale for every card: caption 14, body 16, mid number 26, big number 38 (module titles stay 13) ---- */
+.MMM-BWM .bwm-sub, .MMM-BWM .bwm-note, .MMM-BWM .bwm-subrow, .MMM-BWM .bwm-server .bwm-subrow, .MMM-BWM .bwm-net, .MMM-BWM .bwm-solar-mode,
+.MMM-BWM .bwm-ring-sub, .MMM-BWM .bwm-sstat-l, .MMM-BWM .bwm-ttile-l, .MMM-BWM .bwm-tasks .bwm-due, .MMM-BWM .bwm-net-sub,
+.MMM-BWM .bwm-label, .MMM-BWM .bwm-server .bwm-mini .bwm-label, .MMM-BWM .bwm-crm .bwm-tile-l, .MMM-BWM .bwm-tile-l { font-size: 14px !important; }
+.MMM-BWM .bwm-crm .bwm-sub, .MMM-BWM .bwm-crm .bwm-funnel, .MMM-BWM .bwm-chip, .MMM-BWM .bwm-server .bwm-chip, .MMM-BWM .bwm-solar-grid,
+.MMM-BWM .bwm-tasks .bwm-ttl, .MMM-BWM .bwm-value, .MMM-BWM .bwm-server .bwm-mini .bwm-value, .MMM-BWM .bwm-net-v small { font-size: 16px !important; }
+.MMM-BWM .bwm-sstat-v, .MMM-BWM .bwm-ttile-n, .MMM-BWM .bwm-stat b { font-size: 26px !important; }
+.MMM-BWM .bwm-crm .bwm-tile-n, .MMM-BWM .bwm-ring-num, .MMM-BWM .bwm-bignum, .MMM-BWM .bwm-net-n { font-size: 38px !important; font-weight: 700 !important; }
+.MMM-BWM .bwm-sstat-v small, .MMM-BWM .bwm-ttile-n small { font-size: 16px !important; }
+.MMM-BWM .bwm-net-arrow { font-size: 26px; }
+.bwm-forecast-card .day, .bwm-forecast-card .min-temp { font-size: 16px !important; }
+.bwm-forecast-card .max-temp { font-size: 26px !important; }
+
+/* ---- cards that pop: brighter edge, a lit top, deeper shadow ---- */
+.MMM-BWM .bwm, .bwm-pin-weather .module-content, .bwm-forecast-card .module-content {
+  background: linear-gradient(180deg, rgba(40, 52, 78, 0.62) 0%, rgba(10, 15, 26, 0.74) 46%) !important;
+  border: 1px solid rgba(190, 215, 255, 0.22) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 26px rgba(120, 170, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+.MMM-BWM .bwm-tile, .MMM-BWM .bwm-ttile { background: rgba(255, 255, 255, 0.045); border-color: rgba(190, 215, 255, 0.14); }
+
+/* ---- top row sits centred over the three middle cards (card columns: left 40 / 477 / 914, width 412 each) ---- */
+.bwm-pin-clock { left: 40px !important; width: 412px; text-align: center; }
+.bwm-pin-clock .module-content > div, .bwm-pin-clock .digital { align-items: center; }
+.bwm-pin-clock .date { margin: 0 0 4px 0; text-align: center; }
+.bwm-pin-net { left: 477px !important; width: 412px !important; }
+.bwm-pin-net .bwm { width: 412px; }
+.bwm-pin-weather { left: 914px !important; right: auto !important; width: 412px; }
+.bwm-pin-weather .module-content { width: 412px; min-width: 0; }
+.bwm-pin-weather .module-content > div { align-items: center; }
+.bwm-pin-weather .type-temp, .bwm-pin-weather .normal.medium:not(.feelslike) { justify-content: center; }
+
+/* ---- date + time as a card like the others; top cards get a tight shadow so it never darkens the headings below ---- */
+.bwm-pin-clock { top: 20px !important; }
+.bwm-pin-clock .module-content { box-sizing: border-box; width: 412px; height: 110px; margin-top: 22px; padding: 10px 16px 12px; display: flex; flex-direction: column; justify-content: center; border-radius: 16px; }
+.bwm-pin-clock .module-content > div, .bwm-pin-clock .digital { justify-content: center; }
+.bwm-pin-clock .time { font-size: 62px !important; }
+.bwm-pin-clock .time > span:not([class]) { font-size: 24px !important; }
+.bwm-pin-clock .date { font-size: 14px; margin: 0 0 2px 0; }
+.bwm-pin-clock .module-content, .bwm-pin-net .bwm, .bwm-pin-weather .module-content {
+  background: linear-gradient(180deg, rgba(40, 52, 78, 0.62) 0%, rgba(10, 15, 26, 0.74) 46%) !important;
+  border: 1px solid rgba(190, 215, 255, 0.22) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ---- middle row shortened so top and bottom padding are equal; bottom row grows to keep the same bottom edge ---- */
+.MMM-BWM .bwm.bwm-crm, .MMM-BWM .bwm.bwm-server, .MMM-BWM .bwm.bwm-solar { height: 298px; }
+.bwm-pin-tasks, .bwm-pin-forecast { top: 482px !important; }
+.MMM-BWM .bwm.bwm-tasks { height: 222px; }
+.bwm-forecast-card .module-content { height: 222px !important; }
+
+/* ---- design audit fixes ----
+   equal 28 px gaps between the rows (card edge to next card edge): row 1 ends 152, row 2 spans 180-478, row 3 starts 506 */
+/* forecast: everything centred vertically in the card */
+.bwm-forecast-card .module-content { display: flex !important; align-items: center; }
+.bwm-forecast-card .module-content > * { flex: 1 1 100%; }
+.bwm-forecast-card .weather-forecast { align-items: center; width: 100%; }
+/* agenda empty state centred in its card */
+.MMM-BWM .bwm.bwm-tasks { display: flex; flex-direction: column; }
+.MMM-BWM .bwm.bwm-tasks > div:last-child { flex: 1; display: flex; flex-direction: column; }
+.MMM-BWM .bwm-empty { margin: auto; text-align: center; }
+.MMM-BWM .bwm-empty-title { font-size: 26px !important; font-weight: 700; color: #fff; }
+.MMM-BWM .bwm-empty-sub { font-size: 14px; margin-top: 4px; }
+/* homelab status chips: tidy 3-column grid instead of an orphaned last chip */
+.MMM-BWM .bwm-server .bwm-chips { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; margin-top: 14px; }
+
+/* ---- spacing pass: 26 px of air between a card and the next row's heading, 8 px between a heading and its card ----
+   rows: heading+card 18-150, 176-496, 522-736; hero numbers in the top row share one size and weight */
+.bwm-pin-clock, .bwm-pin-net, .bwm-pin-weather { top: 18px !important; }
+.bwm-pin-crm, .bwm-pin-server, .bwm-pin-solar { top: 174px !important; }
+.bwm-pin-tasks, .bwm-pin-forecast { top: 520px !important; }
+.MMM-BWM .bwm.bwm-tasks { height: 192px; }
+.bwm-forecast-card .module-content { height: 192px !important; }
+.bwm-pin-clock .time { font-size: 56px !important; }
+.bwm-pin-clock .time > span:not([class]) { font-size: 22px !important; }
+.bwm-pin-weather .type-temp { font-size: 56px; }
+.MMM-BWM .bwm-net-n { font-size: 56px !important; font-weight: 300 !important; }
+.MMM-BWM .bwm-net-arrow { font-size: 26px; margin-right: 8px; }
+.MMM-BWM .bwm-net-main { gap: 30px; }
+
+/* ---- fixes: clock heading, weather wind unit, homelab chips in a clean 2x2 ---- */
+.bwm-pin-clock .module-header { text-align: left; margin: 0 0 7px 4px; padding: 0; font-size: 13px; letter-spacing: 0.2em; color: #9bd9bd; border-bottom: none; }
+.bwm-pin-clock .module-content { margin-top: 0; }
+.bwm-pin-weather .normal.medium:not(.feelslike) > span:nth-of-type(2)::after { content: " km/h"; }
+.MMM-BWM .bwm-server .bwm-chips { grid-template-columns: 1fr 1fr; gap: 10px 8px; }
+
+/* ---- icons: inline SVG; pulsing status icons instead of dots, accent icons beside Solar / Load / Battery ---- */
+.MMM-BWM .bwm-svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
+.MMM-BWM .bwm-ico { display: inline-block; margin-right: 8px; line-height: 1; }
+.MMM-BWM .bwm-chip .bwm-ico.ok { color: #4cd18a; filter: drop-shadow(0 0 5px rgba(76, 209, 138, 0.8)); animation: bwm-live 3.2s ease-in-out infinite; }
+.MMM-BWM .bwm-chip .bwm-ico.bad { color: #f0605a; filter: drop-shadow(0 0 5px rgba(240, 96, 90, 0.8)); }
+.MMM-BWM .bwm-sstat-l .bwm-ico { color: #9bd9bd; }
+.MMM-BWM .bwm-sstat-l .bwm-ico.sun { color: #f2c14e; }
+.MMM-BWM .bwm-sstat-l .bwm-ico.load { color: #7dd3fc; }
+.MMM-BWM .bwm-sstat-l .bwm-ico.ok { color: #4cd18a; }
+.MMM-BWM .bwm-sstat-l .bwm-ico.warn { color: #f2c14e; }
+.MMM-BWM .bwm-sstat-l .bwm-ico.bad { color: #f0605a; }
+
+/* ---- icon pass 2: server rows, CRM tiles, internet, empty agenda; internet card centred ---- */
+.MMM-BWM .bwm-label { display: flex; align-items: center; width: 86px; white-space: nowrap; }
+.MMM-BWM .bwm-server .bwm-mini .bwm-label { width: 92px; }
+.MMM-BWM .bwm-lico { margin-right: 8px; color: #9bd9bd; }
+.MMM-BWM .bwm-lico.warn { color: #f2c14e; }
+.MMM-BWM .bwm-lico.bad { color: #f0605a; }
+.MMM-BWM .bwm-tile-l { display: flex; align-items: center; justify-content: center; }
+.MMM-BWM .bwm-tico { margin-right: 6px; color: #9bd9bd; }
+.MMM-BWM .bwm-tico .bwm-svg { width: 15px; height: 15px; vertical-align: -3px; }
+.MMM-BWM .bwm-tile.hot .bwm-tico { color: #f2c14e; }
+.bwm-pin-net .bwm { align-items: center; text-align: center; }
+.MMM-BWM .bwm-net-main { justify-content: center; }
+.MMM-BWM .bwm-net-sub { text-align: center; }
+.MMM-BWM .bwm-net-ico { margin-right: 8px; }
+.MMM-BWM .bwm-net-ico .bwm-svg { width: 24px; height: 24px; vertical-align: 0; }
+.MMM-BWM .bwm-net-ico.download { color: #4cd18a; }
+.MMM-BWM .bwm-net-ico.upload { color: #a78bfa; }
+.MMM-BWM .bwm-empty-ico { display: block; margin: 0 0 8px 0; color: #4cd18a; filter: drop-shadow(0 0 6px rgba(76, 209, 138, 0.7)); animation: bwm-live 3.2s ease-in-out infinite; }
+.MMM-BWM .bwm-empty-ico .bwm-svg { width: 34px; height: 34px; }
+
+/* ---- burn-in protection: the Ambient module moves every card a few pixels every few minutes ---- */
+.module:not(.MMM-BWM-Ambient) { transform: translate(var(--bwm-shift-x, 0px), var(--bwm-shift-y, 0px)); transition: transform 6s ease-in-out; }
+
+/* ---- colour: each Homelab row and CRM tile gets its own accent while healthy (still amber/red when stressed) ---- */
+.MMM-BWM .bwm-mini:nth-child(1) .bwm-lico.ok { color: #a78bfa; }
+.MMM-BWM .bwm-mini:nth-child(2) .bwm-lico.ok { color: #22d3ee; }
+.MMM-BWM .bwm-mini:nth-child(3) .bwm-lico.ok { color: #60a5fa; }
+.MMM-BWM .bwm-mini:nth-child(4) .bwm-lico.ok { color: #f472b6; }
+.MMM-BWM .bwm-tile:nth-child(1) .bwm-tico { color: #f2c14e; }
+.MMM-BWM .bwm-tile:nth-child(2) .bwm-tico { color: #60a5fa; }
+.MMM-BWM .bwm-tile:nth-child(3) .bwm-tico { color: #f472b6; }
+.MMM-BWM .bwm-tile:nth-child(4) .bwm-tico { color: #4cd18a; }
+.MMM-BWM .bwm-chip .bwm-ico.ok.c-docker { color: #60a5fa; filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.8)); }
